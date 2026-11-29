@@ -261,7 +261,9 @@
         // 10/25：横向きモードの状態。pref = 選んだ向き（90 / 270、0 は使わない）。on = いま実際にまわしているか
         var rot = window.__djRot = { inApp: /Twitter|FBAN|FBAV|Instagram|Line\/|TikTok|musical_ly|BytedanceWebview/i.test(navigator.userAgent || ""), pref: 0, on: false, deg: 90, cx: 0, cy: 0, w: 0, h: 0 };
         try { var rp = parseInt(window.localStorage.getItem("djgp_rotate") || "0", 10); if (rp === 90 || rp === 270) rot.pref = rp; } catch (e) {}
-        rot.want = function () { return rot.inApp && rot.pref > 0 && window.innerHeight > window.innerWidth; };
+        // 11/29 編集長（Safari・ホーム画面のWEB版の縦持ちで「横向きにしてね」で止まる）：ふつうのブラウザでも、縦のときはゲームを90度まわして遊べるように（iPhoneアプリの中は除く）
+        rot.native = !!window.Capacitor || /^(capacitor|ionic):/.test(location.protocol);
+        rot.want = function () { return (rot.inApp ? rot.pref > 0 : !rot.native) && window.innerHeight > window.innerWidth; };
 
         // 10/25：X・LINE・Instagram などアプリの中のブラウザは横向きにできない → ふつうのブラウザで開く案内（LINE は自動で外へ）
         (function () {
@@ -339,7 +341,7 @@
             var rkey = "R" + rot.pref + "/" + L + "/" + top + "/" + W + "/" + H;
             if (rkey === lastFit) return;
             lastFit = rkey;
-            rot.deg = rot.pref; rot.w = H; rot.h = W; rot.cx = L + W / 2; rot.cy = top + H / 2;
+            rot.deg = rot.pref || 90; rot.w = H; rot.h = W; rot.cx = L + W / 2; rot.cy = top + H / 2;
             cont.style.width = H + "px"; cont.style.height = W + "px";
             cont.style.left = (L + (W - H) / 2) + "px"; cont.style.top = (top + (H - W) / 2) + "px"; cont.style.bottom = "auto";
             cont.style.transformOrigin = "50% 50%"; cont.style.transform = "rotate(" + rot.deg + "deg)";
@@ -442,7 +444,7 @@
             if (rot.showBox) rot.showBox();
           };
           document.addEventListener("visibilitychange", function () { if (!document.hidden && rot.on) wake(); });
-          document.querySelector("#rot-flip").onclick = function (e) { e.stopPropagation(); wake(); window.__djRotSet(rot.pref === 90 ? 270 : 90); };
+          document.querySelector("#rot-flip").onclick = function (e) { e.stopPropagation(); wake(); window.__djRotSet(rot.deg === 90 ? 270 : 90); };
           document.querySelector("#rot-exit").onclick = function (e) { e.stopPropagation(); window.__djRotSet(0); };
           sync(); setInterval(sync, 400);
         })();
