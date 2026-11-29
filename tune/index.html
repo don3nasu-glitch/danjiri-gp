@@ -272,7 +272,9 @@
         try { var rp = parseInt(window.localStorage.getItem("djgp_rotate") || "0", 10); if (rp === 90 || rp === 270) rot.pref = rp; } catch (e) {}
         // 11/26 編集長「強制的に横向きになるようにしませんか？だんじり競艇みたいに」：スマホのブラウザでも、縦に持っていたらゲームを横向きにまわす（アプリの中は、もともと横向き固定）
         if (!rot.pref) rot.pref = 90;
-        rot.want = function () { return rot.pref > 0 && window.innerHeight > window.innerWidth; };
+        // 11/29 編集長（Safari の縦持ちで「横向きにしてね」で止まる）：ふつうのブラウザでも、縦のときはゲームを90度まわして遊べるように（iPhoneアプリの中は除く）
+        rot.native = !!window.Capacitor || /^(capacitor|ionic):/.test(location.protocol);
+        rot.want = function () { return (rot.inApp ? rot.pref > 0 : !rot.native) && window.innerHeight > window.innerWidth; };
 
         // 10/25：X・LINE・Instagram などアプリの中のブラウザは横向きにできない → ふつうのブラウザで開く案内（LINE は自動で外へ）
         (function () {
@@ -350,7 +352,7 @@
             var rkey = "R" + rot.pref + "/" + L + "/" + top + "/" + W + "/" + H;
             if (rkey === lastFit) return;
             lastFit = rkey;
-            rot.deg = rot.pref; rot.w = H; rot.h = W; rot.cx = L + W / 2; rot.cy = top + H / 2;
+            rot.deg = rot.pref || 90; rot.w = H; rot.h = W; rot.cx = L + W / 2; rot.cy = top + H / 2;
             cont.style.width = H + "px"; cont.style.height = W + "px";
             cont.style.left = (L + (W - H) / 2) + "px"; cont.style.top = (top + (H - W) / 2) + "px"; cont.style.bottom = "auto";
             cont.style.transformOrigin = "50% 50%"; cont.style.transform = "rotate(" + rot.deg + "deg)";
@@ -453,7 +455,7 @@
             if (rot.showBox) rot.showBox();
           };
           document.addEventListener("visibilitychange", function () { if (!document.hidden && rot.on) wake(); });
-          document.querySelector("#rot-flip").onclick = function (e) { e.stopPropagation(); wake(); window.__djRotSet(rot.pref === 90 ? 270 : 90); };
+          document.querySelector("#rot-flip").onclick = function (e) { e.stopPropagation(); wake(); window.__djRotSet(rot.deg === 90 ? 270 : 90); };
           document.querySelector("#rot-exit").style.display = "none";   // 11/26：横向きは強制（縦にもどすボタンは出さない）
           sync(); setInterval(sync, 400);
         })();
