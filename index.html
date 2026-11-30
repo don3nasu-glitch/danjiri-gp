@@ -213,12 +213,12 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/WebGL.loader.js?v=f0b096776dab";
+      var loaderUrl = buildUrl + "/WebGL.loader.js?v=efbae664a5be";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/WebGL.data.unityweb?v=f0b096776dab",
-        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=f0b096776dab",
-        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=f0b096776dab",
+        dataUrl: buildUrl + "/WebGL.data.unityweb?v=efbae664a5be",
+        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=efbae664a5be",
+        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=efbae664a5be",
         streamingAssetsUrl: "StreamingAssets",
         cacheControl: function (url) { return "no-store"; },
 
@@ -457,8 +457,15 @@
 
       } else {
         // Desktop style: Render the game canvas container in a window that can be maximized to fullscreen:
-        fullscreenContainer.style.width = "960px";
-        fullscreenContainer.style.height = "600px";
+        // 11/30 点検（不具合）：パソコンの窓が 960×600 より小さいと、ゲームの四すみ（ハンドル・すすむ・順位）が切れて見えなかった。
+        //  窓に入る大きさまで縦横の比をそのままに縮める（大きい窓では今までどおり 960×600）
+        var fitDesk = function () {
+          var k = Math.min(1, window.innerWidth / 960, (window.innerHeight - 40) / 600);
+          if (!(k > 0.3)) k = 0.3;
+          fullscreenContainer.style.width = Math.floor(960 * k) + "px";
+          fullscreenContainer.style.height = Math.floor(600 * k) + "px";
+        };
+        fitDesk(); window.addEventListener("resize", fitDesk);
       }
 
 
