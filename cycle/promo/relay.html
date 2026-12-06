@@ -1,0 +1,7 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>relay</title></head><body>送信中…<script>
+const q=new URLSearchParams(location.search);const src=q.get('f')||'teaser_jp.mp4';
+fetch(src,{cache:'no-store'}).then(r=>r.blob()).then(b=>{
+  const send=()=>{try{window.opener.postMessage({relay:1,name:src.split('/').pop(),type:b.type||'video/mp4',blob:b},'*');document.body.textContent='送信しました ('+b.size+')';}catch(e){document.body.textContent='ERR '+e}};
+  send();setTimeout(send,1500);setTimeout(()=>window.close(),4000);
+});
+</script></body></html>
