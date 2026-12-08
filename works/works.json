@@ -6,7 +6,6 @@
   {
    "id": 6828413430,
    "name": "だんじりGP − ムーンステップサーガ",
-   "price": "無料",
    "age": 12,
    "desc": "怪獣が乱入する、だんじりのド派手レース",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c7/a4/65/c7a465c0-29b7-45c5-8f79-8bb3f8abc124/AppIcon-0-0-1x_U007epad-0-1-85-220.png/200x200bb.jpg",
@@ -15,7 +14,6 @@
   {
    "id": 6837031727,
    "name": "だんじり競艇オンライン",
-   "price": "無料",
    "age": 4,
    "desc": "だんじりを乗せたボートで最大6人の水上レース",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/8d/38/56/8d385699-2719-ce4e-e8dd-d25be15b1f8f/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/200x200bb.jpg",
@@ -24,17 +22,15 @@
   {
    "id": 6842988177,
    "name": "だんじりサイクル",
-   "price": "",
    "age": 9,
    "desc": "だんじり×自転車で崖沿いの激坂を下るレース",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/05/75/f8/0575f845-db54-9aa4-52e6-d7262cf14d35/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/200x200bb.jpg",
    "url": "https://apps.apple.com/jp/app/id6842988177",
-   "note": "12/12 配信"
+   "from": "2026-12-12"
   },
   {
    "id": 6835316687,
    "name": "落とし物パニック！",
-   "price": "無料",
    "age": 4,
    "desc": "落とし物は持ち主に戻るのか？作戦パズル",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ac/80/7f/ac807f25-b9c1-0581-810c-32db0f5f823c/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/200x200bb.jpg",
@@ -43,7 +39,6 @@
   {
    "id": 6837020617,
    "name": "空耳放送局",
-   "price": "無料",
    "age": 9,
    "desc": "英語が日本語に聞こえてまう空耳クイズ",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/de/c2/66/dec26679-a007-0e33-aebd-f470de488432/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/200x200bb.jpg",
@@ -52,7 +47,6 @@
   {
    "id": 6835306905,
    "name": "蒼炎弾幕 シューティング",
-   "price": "¥150",
    "age": 9,
    "desc": "宇宙船で弾幕をくぐる縦スクロールSTG",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a5/a9/1b/a5a91b0f-7333-4339-ce73-80a6f2c00247/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/200x200bb.jpg",
@@ -61,7 +55,6 @@
   {
    "id": 6835296731,
    "name": "月読みの眼 ESP",
-   "price": "無料",
    "age": 4,
    "desc": "5枚から月を当てる直感力テスト",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/9f/7f/ee/9f7fee83-29c9-6415-9ed8-820989e4d9b1/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/200x200bb.jpg",
@@ -70,7 +63,6 @@
   {
    "id": 6818454546,
    "name": "月の道 謎解き",
-   "price": "無料",
    "age": 4,
    "desc": "知識ではなく、気づきで解く謎解き",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c1/73/7e/c1737ebc-abd6-4ca6-d2b5-3c0038bf44cd/AppIcon-0-0-1x_U007epad-0-1-85-220.png/200x200bb.jpg",
@@ -79,7 +71,6 @@
   {
    "id": 6825784940,
    "name": "Moonstep English",
-   "price": "無料",
    "age": 4,
    "desc": "毎日3分、話せる英語へ",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/44/a9/fc/44a9fcc1-636e-408c-7557-28a8106e7591/AppIcon-0-0-1x_U007epad-0-1-85-220.png/200x200bb.jpg",
@@ -88,7 +79,6 @@
   {
    "id": 6791851222,
    "name": "国家資格 シカクイロ",
-   "price": "無料",
    "age": 4,
    "desc": "資格アイドルと覚える国家資格",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/23/b1/87/23b1870a-8de1-0043-ea9c-16e2da02733d/AppIcon-0-0-1x_U007epad-0-1-85-220.png/200x200bb.jpg",
@@ -97,11 +87,11 @@
   {
    "id": 6798515325,
    "name": "月夜の歩数計",
-   "price": "無料",
    "age": 4,
    "desc": "歩くほど物語が進む歩数計",
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/90/cf/dc/90cfdc68-abb7-ddcf-09bd-c624dc7a9b6d/AppIcon-0-0-1x_U007epad-0-1-85-220.png/200x200bb.jpg",
    "url": "https://apps.apple.com/jp/app/id6798515325"
   }
- ]
+ ],
+ "_memo": "12/09：値段は書かない（App Store の表示に任せる）。配信前の作品は from（日本時間の日付）まで一覧に出さない。"
 }
