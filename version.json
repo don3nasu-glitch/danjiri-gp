@@ -1,1 +1,1 @@
-{"shell": 1, "build": "948be1915e0e", "made": "2026-12-09T07:35Z", "files": {"loader": "WebGL.loader.js?v=948be1915e0e", "data": "WebGL.data.unityweb?v=948be1915e0e", "framework": "WebGL.framework.js.unityweb?v=948be1915e0e", "code": "WebGL.wasm.unityweb?v=948be1915e0e"}}
+{"shell": 1, "build": "c4d93fa19f24", "made": "2026-12-09T10:19Z", "files": {"loader": "WebGL.loader.js?v=c4d93fa19f24", "data": "WebGL.data.unityweb?v=c4d93fa19f24", "framework": "WebGL.framework.js.unityweb?v=c4d93fa19f24", "code": "WebGL.wasm.unityweb?v=c4d93fa19f24"}}
