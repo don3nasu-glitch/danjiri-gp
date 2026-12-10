@@ -629,6 +629,18 @@ const DODE=new THREE.DodecahedronGeometry(1,0),PINE=new THREE.ConeGeometry(1,1,7
 const nz=(a,b)=>Math.sin(a*.31+b*2.1)*.5+Math.sin(a*.113+b*5.7)*.3+Math.sin(a*.71+b*1.3)*.2;
 let GND=null;
 // 見物人を読み込み時に一度だけ GPU に送る（送ったあと JS 側の大きな配列を空けて、メモリを軽くする）
+// 12/10：光る鳥居（くぐる輪っか・ゴールの輪っかの代わり）。hw=柱の間の半分、h=笠木の高さ。上の笠木ほど明るい
+const _tg={};function toriiGeo(hw,h){const key=hw+'_'+h;if(_tg[key])return _tg[key];const parts=[],fm={vertexColors:true},t=Math.max(.32,hw*.055);
+ const col=(g,c)=>{g=g.index?g.toNonIndexed():g;const n=g.attributes.position.count,a=new Float32Array(n*3);for(let i=0;i<n;i++){a[i*3]=c[0];a[i*3+1]=c[1];a[i*3+2]=c[2]}g.setAttribute('color',new THREE.BufferAttribute(a,3));return g};
+ const cyl=new THREE.CylinderGeometry(t*.82,t,1,12),box=new THREE.BoxGeometry(1,1,1),lo=[.85,.85,.85],mid=[1,1,1],hi=[1.35,1.3,1.2];
+ for(const sd of[-1,1]){parts.push([col(cyl.clone(),lo),fm,mtx(sd*hw,h*.5,0,1,h,1,0,0,sd*.035)]);parts.push([col(cyl.clone(),lo),fm,mtx(sd*hw,.25,0,1.7,.5,1.7)])}
+ const nuki=h*.78,kas=h+t*.9,L=hw*2+t*6;
+ parts.push([col(box.clone(),mid),fm,mtx(0,nuki,0,hw*2+t*4.2,t*1.15,t*.9)]);
+ parts.push([col(box.clone(),mid),fm,mtx(0,(nuki+kas)/2,0,t*1.1,kas-nuki,t*.8)]);
+ parts.push([col(box.clone(),mid),fm,mtx(0,h,0,L*.94,t*1.1,t*1.25)]);
+ parts.push([col(box.clone(),hi),fm,mtx(0,kas,0,L*.72,t*1.4,t*1.7)]);
+ for(const sd of[-1,1])parts.push([col(box.clone(),hi),fm,mtx(sd*L*.42,kas+t*.28,0,L*.2,t*1.3,t*1.6,0,0,sd*.16)]);
+ const g=mergeGeo(parts).get(fm);g.computeBoundingSphere();_tg[key]=g;return g}
 let WARM_RT=null;function warmCrowd(){try{if(!WARM_RT)WARM_RT=new THREE.WebGLRenderTarget(4,4);const ws=new THREE.Scene(),c=new THREE.PerspectiveCamera(60,1,.1,10);
  for(const Z of CROWD){ws.add(Z.m);Z.m.frustumCulled=false}const rt=renderer.getRenderTarget();renderer.setRenderTarget(WARM_RT);renderer.render(ws,c);renderer.setRenderTarget(rt);
  for(const Z of CROWD){Z.m.frustumCulled=true;Z.g.add(Z.m)}}catch(e){console.warn(e)}}
@@ -693,8 +705,8 @@ function buildTrack(stage){
  for(let i=0;i<n;i+=9)for(const sd of[-1,1]){if(r()<.55)continue;const off=85+r()*190,rad=22+r()*42,p=P[i].clone().addScaledVector(R[i],sd*off);let ok=true;for(let j=0;j<=n;j+=6)if(P[j].distanceTo(p)<rad*1.7+30)ok=false;if(!ok)continue;
   const k=r()<.25?2:r()<.5?1:0,hh=(k==2?90:60)+r()*80;mesas[k].push({p:p.setY(p.y-40-r()*30),ry:r()*6,s:new THREE.Vector3(rad*(k==2?1.3:1),hh,rad*(k==2?1.3:1)),c:theme.rock[(i+k)%3]})}
  for(let i=30;i<n;i+=70+(r()*40|0)){const sd=r()<.5?-1:1,p=P[i].clone().addScaledVector(R[i],sd*(50+r()*70));p.y+=28+r()*40;const s=11+r()*6;balls.push({p,ry:r()*6,s:new THREE.Vector3(s,s,s)});bask.push({p,s:new THREE.Vector3(s,s,s)})}
- ramps.forEach(i=>{const j=Math.min(n,i+13);hoops.push({p:P[j].clone().setY(P[j].y+2.2),ry:yaw(j),s:new THREE.Vector3(5,5,5)})});
- group.add(inst(SG('arch'),RM(),arches,true),inst(SG('mesa1'),RM(),mesas[0]),inst(SG('mesa2'),RM(),mesas[1]),inst(SG('spire'),RM(),mesas[2]),inst(SG('balloon'),VC(),balls),inst(SG('basket'),VC(),bask),inst(SG('hoop'),new THREE.MeshLambertMaterial({vertexColors:true,emissive:C('#ff5a1a'),emissiveIntensity:.35}),hoops));
+ ramps.forEach(i=>{const j=Math.min(n,i+13);hoops.push({p:P[j].clone(),ry:yaw(j),s:new THREE.Vector3(1,1,1)})});
+ group.add(inst(SG('arch'),RM(),arches,true),inst(SG('mesa1'),RM(),mesas[0]),inst(SG('mesa2'),RM(),mesas[1]),inst(SG('spire'),RM(),mesas[2]),inst(SG('balloon'),VC(),balls),inst(SG('basket'),VC(),bask),inst(toriiGeo(5.6,12.6),new THREE.MeshBasicMaterial({vertexColors:true,color:new THREE.Color(3.0,.55,.12),toneMapped:false}),hoops));
  group.add(inst(SG('fir'),VC(),pines,true),inst(SG('rock1'),RM(),rocks,true),inst(SG('rock2'),RM(),rocks2,true),inst(SG('cactus'),VC(),cact,true),inst(BOX,fenceM,posts),inst(BOX,fenceM,rails),inst(BOX,L('#5a3220'),piers));
  // コーナーの矢印板・跳ね台・加速パッド
  const chev=[];zones.forEach(([a,b,sg])=>{for(let i=a;i<b;i+=5){const p=P[i].clone().addScaledVector(R[i],-sg*(W/2+.9));p.y+=1.3;chev.push({p,ry:yaw(i)+(sg>0?0:Math.PI),s:new THREE.Vector3(.12,1.5,1.5)})}});
@@ -720,8 +732,8 @@ function buildTrack(stage){
    parts.push([BOX,L('#e2401c'),mtx(cx,16.3,0,2.2,.6,2.2)]);smk.push(V(cx,17,0))}
   parts.push([BOX,stl,mtx(0,14.6,0,hx*2+1.6,.5,.5)]);merge(parts,g);
   const ban=new THREE.Mesh(new THREE.PlaneGeometry(hx*2-1,3),new THREE.MeshBasicMaterial({map:bannerTex('ゴール FINISH','#f6b81a','#17120e'),side:THREE.DoubleSide}));ban.position.set(0,12.6,0);ban.rotation.y=Math.PI;g.add(ban);
-  const pm=new THREE.MeshBasicMaterial({color:new THREE.Color(.5,1.7,3.6),toneMapped:false});const ring=new THREE.Mesh(new THREE.TorusGeometry(W/2+.5,.32,8,48,Math.PI),pm);g.add(ring);
-  const vei=new THREE.Mesh(new THREE.CircleGeometry(W/2+.4,40,0,Math.PI),new THREE.MeshBasicMaterial({color:'#38a8ff',transparent:true,opacity:.16,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));g.add(vei);
+  const pm=new THREE.MeshBasicMaterial({vertexColors:true,color:new THREE.Color(.5,1.7,3.6),toneMapped:false});const ring=new THREE.Mesh(toriiGeo(W/2+.6,8.4),pm);g.add(ring);
+  const vei=new THREE.Mesh(new THREE.PlaneGeometry(W+.9,6.5).translate(0,3.25,0),new THREE.MeshBasicMaterial({color:'#38a8ff',transparent:true,opacity:.16,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));g.add(vei);
   g.position.copy(P[fin]);g.rotation.y=yaw(fin);group.add(g);g.updateMatrixWorld(true);smk.forEach(v=>v.applyMatrix4(g.matrixWorld))}
  // 道ばたの草・花・茂み
  {const gr=[],fl=[],bu=[],dry=!theme.forest,gc=dry?['#d9c27a','#c9b26a','#e2cf8c']:['#ffffff','#e6f2d8','#d4e8c4'];
