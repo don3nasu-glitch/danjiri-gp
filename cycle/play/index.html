@@ -182,7 +182,7 @@ tr.me td{background:var(--shu)}
  <div class="chip"><span id="tStage"></span><span id="tCoin"></span></div>
  <button class="btn" id="go">出走する</button>
  <div class="row"><button class="sb" id="bOp">オープニング</button><button class="sb" id="bBuy">両を買う</button><button class="sb" id="bSet">設定</button></div>
- <p style="font-size:12px;opacity:.6">Ver 1.0 ・ 音が出ます</p>
+ <p style="font-size:12px;opacity:.6">Ver 1.0.2 ・ 音が出ます</p>
 </section>
 
 <section id="result" class="scr">
@@ -214,6 +214,7 @@ tr.me td{background:var(--shu)}
  <p>タップして はじめる（音が出ます）</p>
 </section>
 <div id="mdl"><div class="panel" id="mb"></div></div>
+<script src="i18n_en.js"></script>
 <script>/* 起動できないときに原因を画面に出す（試し版の確認用） */
 (function(){function show(t){var d=document.getElementById('errbox');if(!d){d=document.createElement('div');d.id='errbox';d.style.cssText='position:fixed;left:6px;right:6px;bottom:6px;z-index:99999;background:#b00;color:#fff;font:12px/1.4 monospace;padding:8px;border-radius:6px;white-space:pre-wrap;word-break:break-all;max-height:40vh;overflow:auto';(document.body||document.documentElement).appendChild(d)}d.textContent+=t+'\n'}
 window.__showErr=show;window.onerror=function(m,s,l,c,e){show('エラー: '+m+' @'+String(s||'').split('/').pop()+':'+l+':'+c);};
@@ -615,12 +616,12 @@ const M_BOMB=new THREE.MeshLambertMaterial({map:ctex(128,128,(g,w,h)=>{g.fillSty
   g.fillStyle='#e2231a';g.font='900 22px sans-serif';g.textAlign='center';g.fillText('爆',104,94)})});
 const M_BLINK=new THREE.MeshBasicMaterial({color:new THREE.Color(3,.2,.1),toneMapped:false}),BLINKG=new THREE.SphereGeometry(.16,10,8);
 // 12/10：木箱をやめて岩に（道の土色にまぎれないよう、明るい灰色＋上が白っぽく下が暗い）
-const ROCKG=[0,1,2,3].map(k=>{let sd=k*977+13;const rr=()=>(sd=(sd*16807)%2147483647)/2147483647;const g=new THREE.IcosahedronGeometry(1,1).toNonIndexed(),p=g.attributes.position,c=[];
+const ROCKG=[0,1,2,3].map(k=>{let sd=k*977+13;const rr=()=>(sd=(sd*16807)%2147483647)/2147483647;const g=new THREE.IcosahedronGeometry(1,1),p=g.attributes.position,c=[];
  const key=new Map();for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),h=`${x.toFixed(3)},${y.toFixed(3)},${z.toFixed(3)}`;if(!key.has(h))key.set(h,.68+rr()*.5);const f=key.get(h);p.setXYZ(i,x*f,Math.max(y*f,-.55),z*f)}
  g.computeVertexNormals();const top=new THREE.Color('#b3ab9c').convertSRGBToLinear(),mid=new THREE.Color('#77716a').convertSRGBToLinear(),bot=new THREE.Color('#3a3631').convertSRGBToLinear();
  for(let i=0;i<p.count;i++){const y=p.getY(i),t=Math.max(0,Math.min(1,(y+.55)/1.5)),col=t<.4?bot.clone().lerp(mid,t/.4):mid.clone().lerp(top,(t-.4)/.6);col.multiplyScalar(.82+((i/3|0)%5)*.07);c.push(col.r,col.g,col.b)}
  g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.translate(0,.55,0);g.computeBoundingSphere();return g});
-const M_ROCK=new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true});
+const M_ROCK=new THREE.MeshLambertMaterial({vertexColors:true});
 const NOBG=new THREE.PlaneGeometry(1.05,3.4);
 const nobTex=(bg,fg,txt)=>ctex(64,256,(g,w,h)=>{g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=fg;g.fillRect(0,0,w,10);g.fillRect(0,h-10,w,10);g.font='900 40px sans-serif';g.textAlign='center';g.textBaseline='middle';[...txt].forEach((c,i,a)=>g.fillText(c,w/2,28+(h-56)*(i+.5)/a.length))});
 const M_NOB=[new THREE.MeshLambertMaterial({map:nobTex('#d8241a','#fff','だんじり'),side:THREE.DoubleSide}),new THREE.MeshLambertMaterial({map:nobTex('#1d2a80','#f6b81a','祭礼'),side:THREE.DoubleSide})];
@@ -1274,9 +1275,10 @@ function settings(){mdl(`<h3>設定</h3><div class="grid">
  <button class="sb" id="mSnd">${save.muted?'音：OFF（タップでON）':'音：ON（タップでOFF）'}</button>
  <button class="sb" id="mOp">オープニングを見る</button>
  <button class="sb" id="mRes2">購入を復元</button>
+ <button class="sb" id="mLang" translate="no">${window.DCLANG=='en'?'日本語で表示':'English'}</button>
  ${Object.keys(DOCS).map(k=>`<button class="sb" data-doc="${k}">${DOCS[k][0]}</button>`).join('')}</div>
- <p class="small" style="text-align:center;margin:10px 0">だんじりサイクル Ver 1.0</p><div class="row"><button class="btn k" id="mClose" style="font-size:18px;padding:8px 24px;min-height:44px">閉じる</button></div>`);
- $('mSnd').onclick=()=>{$('snd').onclick();settings()};$('mOp').onclick=()=>playOpening();$('mRes2').onclick=()=>IAP.restore();$('mClose').onclick=closeMdl;
+ <p class="small" style="text-align:center;margin:10px 0">だんじりサイクル Ver 1.0.2</p><div class="row"><button class="btn k" id="mClose" style="font-size:18px;padding:8px 24px;min-height:44px">閉じる</button></div>`);
+ $('mSnd').onclick=()=>{$('snd').onclick();settings()};$('mOp').onclick=()=>playOpening();$('mRes2').onclick=()=>IAP.restore();$('mClose').onclick=closeMdl;$('mLang').onclick=()=>window.dcSetLang&&dcSetLang(window.DCLANG=='en'?'ja':'en');
  document.querySelectorAll('[data-doc]').forEach(b=>b.onclick=()=>{const[t,h]=DOCS[b.dataset.doc];mdl(`<h3>${t}</h3><div class="doc">${h}</div><div class="row" style="margin-top:12px"><button class="btn k" id="mBack" style="font-size:18px;padding:8px 24px;min-height:44px">戻る</button></div>`);$('mBack').onclick=settings})}
 $('bSet').onclick=settings;
 
