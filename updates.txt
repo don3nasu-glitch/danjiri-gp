@@ -16,7 +16,7 @@ ja: 光が白く飛んでしまう不具合を直しました
 en: Fixed a bug where lights turned into a white glare
 # 2026-12-08
 ja: 動けなくなった時は、画面の「コースに戻る」ボタンで戻れます
-en: If you get stuck, tap the "Back to course" button on screen
+en: If you get stuck, tap "Back to the course" on screen
 ja: iPhoneアプリ（全画面）では、操作ボタンをもっと下にして押しやすくしました
 en: In the iPhone app (full screen) the control buttons sit lower and are easier to press
 ja: 夜なのに昼の空が残ることがある不具合を直しました
@@ -29,8 +29,6 @@ ja: 新曲を3つ追加しました。プタ夫「マイク、入ってます。
 en: Three new race songs: "The Mic Is On" by Putao, "Wings in the White Night" by Suzune Shiraha and "Moonlit Detour" by Sakuji Tsukise
 ja: 道具のボタンを長押しすると、草餅は後ろへ、提灯は前へ投げられます
 en: Hold the item button to throw the mochi backward or the lantern forward
-ja: 止まって動けなくなっても、5秒で自動で立て直します
-en: If your float gets stuck, it rights itself automatically within 5 seconds
 ja: ゴールしたあとに止まってしまう不具合を直しました
 en: Fixed a bug where your float stopped after crossing the finish line
 # 2026-12-01
