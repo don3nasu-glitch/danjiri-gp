@@ -1,3 +1,54 @@
+# 2026-12-10
+ja: ブラウザ版（パソコン・Android）でも、タイトルから「オンライン対戦」で遊べるようになりました
+en: Online races are now on the browser version too (PC and Android): tap "Online" on the title
+ja: オンライン対戦で、ほかにさがしている人がいない時は、そう知らせてからCPUとのレースにします
+en: If nobody else is searching for an online race, you are told so and race against CPUs instead
+ja: 「レースをえらぶ」の画面でも、時間帯（コースどおり・昼・夕方・夜）を選べるようにしました（選べなかった不具合を直しました）
+en: You can now pick the time of day (course default, day, evening, night) on the "Pick a race" screen too (it was missing - fixed)
+ja: 夜の町の家々の窓に、明かりが灯るようになりました
+en: At night, house windows across town are now lit
+# 2026-12-09
+ja: レースの時間帯を、昼・夕方・夜から選べるようになりました。夜は写真のような夜の町になります
+en: Choose day, evening or night for your race. Night now looks like a real photo of a town at night
+ja: 神社の境内は、どんなことをしても壊れません
+en: Shrine grounds can never be destroyed, whatever happens
+ja: 光が白く飛んでしまう不具合を直しました
+en: Fixed a bug where lights turned into a white glare
+# 2026-12-08
+ja: 動けなくなった時は、画面の「コースに戻る」ボタンで戻れます
+en: If you get stuck, tap the "Back to course" button on screen
+ja: iPhoneアプリ（全画面）では、操作ボタンをもっと下にして押しやすくしました
+en: In the iPhone app (full screen) the control buttons sit lower and are easier to press
+ja: 夜なのに昼の空が残ることがある不具合を直しました
+en: Fixed a bug where a daytime sky could stay up at night
+# 2026-12-04
+ja: オンライン対戦の受付でも、レースの曲を選べるようになりました（試聴つき）
+en: You can now pick your race music at the online race desk too (with preview)
+# 2026-12-02
+ja: 新曲を3つ追加しました。プタ夫「マイク、入ってます。」、白羽すずね「白い夜の翼」、月瀬朔路「月夜の寄り道」
+en: Three new race songs: "The Mic Is On" by Putao, "Wings in the White Night" by Suzune Shiraha and "Moonlit Detour" by Sakuji Tsukise
+ja: 道具のボタンを長押しすると、草餅は後ろへ、提灯は前へ投げられます
+en: Hold the item button to throw the mochi backward or the lantern forward
+ja: 止まって動けなくなっても、5秒で自動で立て直します
+en: If your float gets stuck, it rights itself automatically within 5 seconds
+ja: ゴールしたあとに止まってしまう不具合を直しました
+en: Fixed a bug where your float stopped after crossing the finish line
+# 2026-12-01
+ja: タイトルに「オンライン対戦」ができました（だれかと走る・友達と走る）。着順で勝負、道具もあります
+en: New on the title: "Online" (race anyone or race friends). Finish order decides it, and items are on
+ja: 新しい道具「御神火」：6秒間金色に光って無敵、速くなって家並みも止まらず進めます（3位から下で出ます）
+en: New item "Sacred Fire": glow gold for 6 seconds, invincible and faster, plowing through houses (3rd place and below)
+# 2026-11-28
+ja: レースはハンドルで自分で曲がる走りになりました。画面の下の横に長いハンドルを左右に動かします
+en: You now steer yourself in races: slide the long wheel at the bottom of the screen left and right
+ja: 道具は、道の銅貨を1枚取ると抽選で1個もらえます（持てるのは1個まで）
+en: Grab one copper coin on the road to roll for an item (you can hold one at a time)
+ja: だんじりは、レースを選んだあとの画面で選びます
+en: You now pick your danjiri after choosing a race
+ja: UFOや怪獣が出る「お祭りレース」へは、「レースをえらぶ」の画面の上の「お祭りレース ▶」から切りかえます（タイトル右下のボタンはなくなりました）
+en: To switch to the wild "Festival race" with UFOs and monsters, use "Festival race ▶" at the top of "Pick a race" (the button at the bottom right of the title is gone)
+ja: はじめての人の「すぐレース！」で、だんじりを選んだあと村へ行ってしまう不具合を直しました
+en: Fixed "Race now!" for new players sending you to the village after picking your danjiri
 # 2026-11-27
 ja: レースが「競技」になりました。遣り回しを決めると加速、続けて決めるほど伸びます。UFOや怪獣の乱入はなし、腕で勝負
 en: Races are now "Sport": nail a corner drift for a boost, chain them for more. No invaders - win by skill
