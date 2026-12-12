@@ -1,5 +1,5 @@
 /* ムーンステップサーガ作品一覧（全ゲーム共通・各アプリに同梱して使う）
-   使い方: <script src="moregames.js"></script> を入れ、ボタンから DonGames.open({self: 自分のApp Store ID, age: 自分の年齢区分})
+   使い方: moregames.js を script タグで読み込み（または inject.py で埋め込み）、ボタンから DonGames.open({self: 自分のApp Store ID, age: 自分の年齢区分})
    - データは works.json（同梱の予備 BUNDLE＋ネットから最新の「データだけ」を読む。プログラムは読まない）
    - 配信前の作品は from（日本時間）まで出さない。値段は出さない（App Store に任せる）
    - 17+ の作品は 17+ のアプリの中だけで出す（だんじり競艇の works.js と同じ決まり）
@@ -57,12 +57,49 @@
     if (!document.getElementById('dgm-css')) { var s = el('style'); s.id = 'dgm-css'; s.textContent = css; document.head.appendChild(s); }
     var old = document.getElementById('dgm'); if (old) old.remove();
     var box = el('div'); box.id = 'dgm'; box.setAttribute('translate', 'no');
-    var hd = el('div', 'dgm-hd'); hd.appendChild(el('div', 'dgm-tt', en ? 'Moonstep Saga Games' : (data.title || 'ムーンステップサーガ作品一覧')));
-    var x = el('div', 'dgm-x', en ? 'Close' : 'とじる'); x.onclick = close; hd.appendChild(x);
+    var hd = el('div', 'dgm-hd'); var E = o.lang ? o.lang() === 'en' : (document.documentElement.lang ? /^en/.test(document.documentElement.lang) : en); hd.appendChild(el('div', 'dgm-tt', E ? 'Moonstep Saga Games' : (data.title || 'ムーンステップサーガ作品一覧')));
+    var x = el('div', 'dgm-x', E ? 'Close' : 'とじる'); x.onclick = close; hd.appendChild(x);
     box.appendChild(hd); box.appendChild(el('div', 'dgm-ls'));
     ['pointerdown', 'touchstart', 'mousedown', 'keydown'].forEach(function (k) { box.addEventListener(k, function (e) { e.stopPropagation(); }); });
     document.body.appendChild(box); render(o);
   }
   function close() { var b = document.getElementById('dgm'); if (b) b.remove(); cur = null; if (window.DonGames.onclose) window.DonGames.onclose(); }
-  window.DonGames = { open: open, close: close, preload: load };
+  /* タイトル画面にボタンを付ける: DonGames.attach({self, age, title:'#title', pos:'bl'|'br'|'tl'|'tr', lang:()=>'ja'|'en'})
+     ボタンはタイトル画面の要素の中に置くので、タイトルが消えると一緒に消える */
+  function attach(o) {
+    if (!document.getElementById('dgb-css')) { var s = el('style'); s.id = 'dgb-css';
+      s.textContent = '.dgm-btn{position:absolute;z-index:50;background:rgba(10,14,34,.78);border:1px solid #d9b24c;color:#ffe9a8;font:800 13px/1 "Hiragino Sans","Noto Sans JP",sans-serif;padding:9px 13px;border-radius:999px;letter-spacing:.02em;box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap;margin:0;text-transform:none;width:auto;height:auto;min-width:0;min-height:0;text-align:center}' +
+        '.dgm-btn.bl{left:calc(env(safe-area-inset-left) + 12px);bottom:calc(env(safe-area-inset-bottom) + 12px)}.dgm-btn.br{right:calc(env(safe-area-inset-right) + 12px);bottom:calc(env(safe-area-inset-bottom) + 12px)}' +
+        '.dgm-btn.tl{left:calc(env(safe-area-inset-left) + 12px);top:calc(env(safe-area-inset-top) + 12px)}.dgm-btn.tr{right:calc(env(safe-area-inset-right) + 12px);top:calc(env(safe-area-inset-top) + 12px)}' +
+        '.dgm-btn.inline{position:relative;display:inline-block;margin:10px auto 0}';
+      document.head.appendChild(s); }
+    var L = function () { var l = o.lang ? o.lang() : ((document.documentElement.lang || (en ? 'en' : 'ja')).slice(0, 2)); return l === 'en' ? 'More games' : 'ほかのゲーム'; };
+    function put() {
+      var t = typeof o.title === 'string' ? document.querySelector(o.title) : o.title; if (!t) return;
+      var b = t.querySelector(':scope > .dgm-btn');
+      if (!b) {
+        if (o.pos !== 'inline' && getComputedStyle(t).position === 'static') t.style.position = 'relative';
+        b = document.createElement('button'); b.type = 'button'; b.className = 'dgm-btn ' + (o.pos || 'bl'); b.setAttribute('translate', 'no'); if (o.css) b.style.cssText += ';' + o.css;
+        ['pointerdown', 'touchstart', 'mousedown', 'pointerup', 'touchend', 'mouseup'].forEach(function (k) { b.addEventListener(k, function (e) { e.stopPropagation(); }); });
+        b.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); open({ self: o.self, age: o.age, lang: o.lang }); });
+        t.appendChild(b);
+      }
+      var x = L(); if (b.textContent !== x) b.textContent = x;
+    }
+    put(); setInterval(put, 800);
+  }
+  /* 評価のお願い（Apple標準の画面。1回だけ。アプリ版でだけ動く）: DonGames.review() を「うれしい場面」で呼ぶ
+     minDays: はじめて遊んだ日から何日目以降で出すか */
+  function review(o) {
+    try {
+      o = o || {}; var k = 'dg_rv', f = 'dg_first';
+      if (localStorage.getItem(k)) return;
+      var now = Date.now(), first = +localStorage.getItem(f) || 0; if (!first) { localStorage.setItem(f, now); first = now; }
+      if (o.minDays && now - first < o.minDays * 864e5) return;
+      var R = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.InAppReview; if (!R) return;
+      localStorage.setItem(k, '1'); setTimeout(function () { try { R.requestReview(); } catch (e) {} }, o.delay || 2000);
+    } catch (e) {}
+  }
+  try { if (!localStorage.getItem('dg_first')) localStorage.setItem('dg_first', Date.now()); } catch (e) {}
+  window.DonGames = { open: open, close: close, preload: load, attach: attach, review: review };
 })();
