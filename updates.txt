@@ -1,3 +1,8 @@
+# 2026-12-12
+ja: タイトルに「ほかのゲーム」を置きました。ムーンステップサーガのほかのゲームを見られます
+en: New "More games" button on the title: see the other Moonstep Saga games
+ja: タイトルで、ボタンと「更新」の札・師匠の吹き出しが重なっていた不具合を直しました
+en: Fixed title buttons overlapping the update notes and Kokuou's tip
 # 2026-12-10
 ja: ブラウザ版（パソコン・Android）でも、タイトルから「オンライン対戦」で遊べるようになりました
 en: Online races are now on the browser version too (PC and Android): tap "Online" on the title
