@@ -182,7 +182,8 @@ tr.me td{background:var(--shu)}
  <div class="chip"><span id="tStage"></span><span id="tCoin"></span></div>
  <button class="btn" id="go">出走する</button>
  <div class="row"><button class="sb" id="bOp">オープニング</button><button class="sb" id="bBuy">両を買う</button><button class="sb" id="bSet">設定</button></div>
- <p style="font-size:12px;opacity:.6">Ver 1.0.2 ・ 音が出ます</p>
+ <button class="sb" id="bWorks" style="margin-top:6px">ほかのゲーム</button>
+ <p style="font-size:12px;opacity:.6">Ver 1.0.3 ・ 音が出ます</p>
 </section>
 
 <section id="result" class="scr">
@@ -215,6 +216,8 @@ tr.me td{background:var(--shu)}
 </section>
 <div id="mdl"><div class="panel" id="mb"></div></div>
 <script src="i18n_en.js"></script>
+<script src="moregames.js"></script>
+<script>document.getElementById('bWorks').onclick=function(e){e.stopPropagation();DonGames.open({self:6842988177,age:9})};</script>
 <script>/* 起動できないときに原因を画面に出す（試し版の確認用） */
 (function(){function show(t){var d=document.getElementById('errbox');if(!d){d=document.createElement('div');d.id='errbox';d.style.cssText='position:fixed;left:6px;right:6px;bottom:6px;z-index:99999;background:#b00;color:#fff;font:12px/1.4 monospace;padding:8px;border-radius:6px;white-space:pre-wrap;word-break:break-all;max-height:40vh;overflow:auto';(document.body||document.documentElement).appendChild(d)}d.textContent+=t+'\n'}
 window.__showErr=show;window.onerror=function(m,s,l,c,e){show('エラー: '+m+' @'+String(s||'').split('/').pop()+':'+l+':'+c);};
