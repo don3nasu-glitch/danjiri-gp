@@ -44,20 +44,20 @@
       var it = el('div', 'dgm-it'), im = el('img', 'dgm-ic');
       im.src = a.icon || (BASE + 'icons/' + a.id + '.jpg'); im.alt = '';
       im.onerror = function () { im.removeAttribute('src'); };
-      var tx = el('div', 'dgm-tx'); tx.appendChild(el('div', 'dgm-nm', a.name)); if (a.desc) tx.appendChild(el('div', 'dgm-sb', a.desc));
+      var tx = el('div', 'dgm-tx'), ds = (o.E && a.desc_en) ? a.desc_en : a.desc; tx.appendChild(el('div', 'dgm-nm', a.name)); if (ds) tx.appendChild(el('div', 'dgm-sb', ds));
       var gt = el('div', 'dgm-gt', 'App Store');
       it.appendChild(im); it.appendChild(tx); it.appendChild(gt);
       it.onclick = function () { go(a.id); };
       ls.appendChild(it);
     });
-    ls.appendChild(el('div', 'dgm-ft', en ? 'Opens the App Store' : 'タップするとApp Storeが開きます'));
+    ls.appendChild(el('div', 'dgm-ft', o.E ? 'Opens the App Store' : 'タップするとApp Storeが開きます'));
   }
   function open(o) {
     o = o || {}; cur = o; load();
     if (!document.getElementById('dgm-css')) { var s = el('style'); s.id = 'dgm-css'; s.textContent = css; document.head.appendChild(s); }
     var old = document.getElementById('dgm'); if (old) old.remove();
     var box = el('div'); box.id = 'dgm'; box.setAttribute('translate', 'no');
-    var hd = el('div', 'dgm-hd'); var E = o.lang ? o.lang() === 'en' : (document.documentElement.lang ? /^en/.test(document.documentElement.lang) : en); hd.appendChild(el('div', 'dgm-tt', E ? 'Moonstep Saga Games' : (data.title || 'ムーンステップサーガ作品一覧')));
+    var hd = el('div', 'dgm-hd'); var E = o.lang ? o.lang() === 'en' : (document.documentElement.lang ? /^en/.test(document.documentElement.lang) : en); o.E = E; hd.appendChild(el('div', 'dgm-tt', E ? 'Moonstep Saga Games' : (data.title || 'ムーンステップサーガ作品一覧')));
     var x = el('div', 'dgm-x', E ? 'Close' : 'とじる'); x.onclick = close; hd.appendChild(x);
     box.appendChild(hd); box.appendChild(el('div', 'dgm-ls'));
     ['pointerdown', 'touchstart', 'mousedown', 'keydown'].forEach(function (k) { box.addEventListener(k, function (e) { e.stopPropagation(); }); });
