@@ -9,7 +9,8 @@
    "age": 12,
    "desc": "怪獣が乱入する、だんじりのド派手レース",
    "icon": "https://don3nasu-glitch.github.io/danjiri-gp/works/icons/6828413430.jpg",
-   "url": "https://apps.apple.com/jp/app/id6828413430"
+   "url": "https://apps.apple.com/jp/app/id6828413430",
+   "desc_en": "A wild danjiri race with crashing kaiju"
   },
   {
    "id": 6837031727,
@@ -17,7 +18,8 @@
    "age": 4,
    "desc": "だんじりを乗せたボートで最大6人の水上レース",
    "icon": "https://don3nasu-glitch.github.io/danjiri-gp/works/icons/6837031727.jpg",
-   "url": "https://apps.apple.com/jp/app/id6837031727"
+   "url": "https://apps.apple.com/jp/app/id6837031727",
+   "desc_en": "Danjiri boats racing on water, up to 6 players"
   },
   {
    "id": 6842988177,
@@ -26,7 +28,8 @@
    "desc": "だんじり×自転車で崖沿いの激坂を下るレース",
    "icon": "https://don3nasu-glitch.github.io/danjiri-gp/works/icons/6842988177.jpg",
    "url": "https://apps.apple.com/jp/app/id6842988177",
-   "from": "2026-12-12"
+   "from": "2026-12-12",
+   "desc_en": "Danjiri x bicycle racing down cliffside slopes"
   },
   {
    "id": 6845340967,
@@ -35,7 +38,8 @@
    "desc": "プタ夫とヘリ子のボケとツッコミ人生すごろく",
    "url": "https://apps.apple.com/jp/app/id6845340967",
    "from": "2027-01-01",
-   "icon": "https://don3nasu-glitch.github.io/danjiri-gp/works/icons/6845340967.jpg"
+   "icon": "https://don3nasu-glitch.github.io/danjiri-gp/works/icons/6845340967.jpg",
+   "desc_en": "A comedy board game of life with Butao and Heliko"
   },
   {
    "id": 6843532739,
@@ -44,7 +48,8 @@
    "desc": "押しっぱなしで止まらない、月を掘り出す作業ゲーム",
    "url": "https://apps.apple.com/jp/app/id6843532739",
    "from": "2026-12-19",
-   "icon": "https://don3nasu-glitch.github.io/danjiri-gp/works/icons/6843532739.jpg"
+   "icon": "https://don3nasu-glitch.github.io/danjiri-gp/works/icons/6843532739.jpg",
+   "desc_en": "Hold to dig up the moon. Hard to stop"
   },
   {
    "id": 6835316687,
@@ -52,7 +57,8 @@
    "age": 4,
    "desc": "落とし物は持ち主に戻るのか？作戦パズル",
    "icon": "https://don3nasu-glitch.github.io/danjiri-gp/works/icons/6835316687.jpg",
-   "url": "https://apps.apple.com/jp/app/id6835316687"
+   "url": "https://apps.apple.com/jp/app/id6835316687",
+   "desc_en": "Will the lost item find its owner? A strategy puzzle"
   },
   {
    "id": 6837020617,
@@ -60,7 +66,8 @@
    "age": 9,
    "desc": "英語が日本語に聞こえてまう空耳クイズ",
    "icon": "https://don3nasu-glitch.github.io/danjiri-gp/works/icons/6837020617.jpg",
-   "url": "https://apps.apple.com/jp/app/id6837020617"
+   "url": "https://apps.apple.com/jp/app/id6837020617",
+   "desc_en": "A quiz where English sounds like Japanese"
   },
   {
    "id": 6835306905,
@@ -68,7 +75,8 @@
    "age": 9,
    "desc": "宇宙船で弾幕をくぐる縦スクロールSTG",
    "icon": "https://don3nasu-glitch.github.io/danjiri-gp/works/icons/6835306905.jpg",
-   "url": "https://apps.apple.com/jp/app/id6835306905"
+   "url": "https://apps.apple.com/jp/app/id6835306905",
+   "desc_en": "A vertical shooter through bullet storms in space"
   },
   {
    "id": 6835296731,
@@ -76,7 +84,8 @@
    "age": 4,
    "desc": "5枚から月を当てる直感力テスト",
    "icon": "https://don3nasu-glitch.github.io/danjiri-gp/works/icons/6835296731.jpg",
-   "url": "https://apps.apple.com/jp/app/id6835296731"
+   "url": "https://apps.apple.com/jp/app/id6835296731",
+   "desc_en": "Find the moon among 5 cards. An intuition test"
   },
   {
    "id": 6818454546,
@@ -84,7 +93,8 @@
    "age": 4,
    "desc": "知識ではなく、気づきで解く謎解き",
    "icon": "https://don3nasu-glitch.github.io/danjiri-gp/works/icons/6818454546.jpg",
-   "url": "https://apps.apple.com/jp/app/id6818454546"
+   "url": "https://apps.apple.com/jp/app/id6818454546",
+   "desc_en": "Puzzles solved by insight, not knowledge"
   },
   {
    "id": 6825784940,
@@ -92,7 +102,8 @@
    "age": 4,
    "desc": "毎日3分、話せる英語へ",
    "icon": "https://don3nasu-glitch.github.io/danjiri-gp/works/icons/6825784940.jpg",
-   "url": "https://apps.apple.com/jp/app/id6825784940"
+   "url": "https://apps.apple.com/jp/app/id6825784940",
+   "desc_en": "Speak English with 3 minutes a day"
   },
   {
    "id": 6791851222,
@@ -100,7 +111,8 @@
    "age": 4,
    "desc": "資格アイドルと覚える国家資格",
    "icon": "https://don3nasu-glitch.github.io/danjiri-gp/works/icons/6791851222.jpg",
-   "url": "https://apps.apple.com/jp/app/id6791851222"
+   "url": "https://apps.apple.com/jp/app/id6791851222",
+   "desc_en": "Study for national exams with idol singers"
   },
   {
    "id": 6798515325,
@@ -108,7 +120,8 @@
    "age": 4,
    "desc": "歩くほど物語が進む歩数計",
    "icon": "https://don3nasu-glitch.github.io/danjiri-gp/works/icons/6798515325.jpg",
-   "url": "https://apps.apple.com/jp/app/id6798515325"
+   "url": "https://apps.apple.com/jp/app/id6798515325",
+   "desc_en": "A pedometer where walking moves the story"
   },
   {
    "id": 6837015171,
@@ -116,7 +129,8 @@
    "age": 17,
    "desc": "善意が爆弾を運ぶ爆破パズル",
    "url": "https://apps.apple.com/jp/app/id6837015171",
-   "icon": "https://don3nasu-glitch.github.io/danjiri-gp/works/icons/6837015171.jpg"
+   "icon": "https://don3nasu-glitch.github.io/danjiri-gp/works/icons/6837015171.jpg",
+   "desc_en": "Good intentions deliver the bomb. A demolition puzzle"
   },
   {
    "id": 6837015398,
@@ -124,7 +138,8 @@
    "age": 17,
    "desc": "月光が悪だけを貫く魔導光線パズル",
    "url": "https://apps.apple.com/jp/app/id6837015398",
-   "icon": "https://don3nasu-glitch.github.io/danjiri-gp/works/icons/6837015398.jpg"
+   "icon": "https://don3nasu-glitch.github.io/danjiri-gp/works/icons/6837015398.jpg",
+   "desc_en": "Moonlight strikes only the wicked. A beam puzzle"
   }
  ],
  "_memo": "12/09：値段は書かない（App Store の表示に任せる）。配信前の作品は from（日本時間の日付）まで一覧に出さない。12/12：アイコンは works/icons/ に置く（アプリのアイコンを変えたらここも差し替える）。17+の作品は17+のアプリの中だけで出す。全ゲームのタイトル画面から moregames.js で開く。"
