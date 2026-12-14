@@ -1,3 +1,10 @@
+# 2026-12-15
+ja: 「すすむ」を押しながら左右キーを操作したときの反応を改善しました。
+en: Improved steering response while holding GO.
+ja: スマホで修繕費が画面の下で切れる不具合を直しました。
+en: Fixed repair costs being cut off at the bottom of the screen on phones.
+ja: コースに戻っても警告が残ることがある不具合を修正しました。
+en: Fixed a warning that could stay on screen after returning to the course.
 # 2026-12-14
 ja: フリー走行に新しい祭りのコースを2つ追加しました（貝塚風・泉大津風）
 en: Added two new festival courses to Free Run
