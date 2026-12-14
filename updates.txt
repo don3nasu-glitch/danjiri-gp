@@ -1,4 +1,10 @@
 # 2026-12-14
+ja: フリー走行に新しい祭りのコースを2つ追加しました（貝塚風・泉大津風）
+en: Added two new festival courses to Free Run
+ja: スマホの横画面で、操作ボタンを下に寄せて大きくしました（左右のキーも大きく）
+en: On phones, the controls now sit lower and are bigger (wider left/right keys)
+ja: 「コースへ戻りますか？」は、動けなくなった時だけ出るようにしました（町を壊している時や近道では出ません）
+en: "Go back to the course?" now only appears when you are stuck
 ja: ふつうのレースで、ゴールしたあと画面が止まることがあった不具合を直しました
 en: Fixed the screen sometimes freezing after the finish in standard races
 ja: ふつうのレースで、走っている間と結果の画面に修繕費（被害額）が出なくなっていた不具合を直しました

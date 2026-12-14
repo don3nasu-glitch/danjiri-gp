@@ -214,12 +214,19 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/WebGL.loader.js?v=286e9000b7bc";
+      // 12/14 編集長「本番OK」：試し版（アストラ第3〜14便）と同じ見え方にする。real の指定がなければ real=4（?real=0 で前の見た目）
+      (function () {
+        try {
+          var u = new URL(window.location.href);
+          if (!u.searchParams.has("real")) { u.searchParams.set("real","4"); history.replaceState(history.state,"",u.href); }
+        } catch (e) {}
+      })();
+      var loaderUrl = buildUrl + "/WebGL.loader.js?v=91ba432483a4";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/WebGL.data.unityweb?v=286e9000b7bc",
-        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=286e9000b7bc",
-        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=286e9000b7bc",
+        dataUrl: buildUrl + "/WebGL.data.unityweb?v=91ba432483a4",
+        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=91ba432483a4",
+        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=91ba432483a4",
         streamingAssetsUrl: "StreamingAssets",
         cacheControl: function (url) { return "no-store"; },
 
