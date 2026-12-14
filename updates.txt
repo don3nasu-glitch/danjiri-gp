@@ -1,3 +1,6 @@
+# 2026-12-14
+ja: ふつうのレースで、走っている間と結果の画面に修繕費（被害額）が出なくなっていた不具合を直しました
+en: Fixed the repair bill not showing during standard races and on the results screen
 # 2026-12-12
 ja: タイトルに「ほかのゲーム」を置きました。ムーンステップサーガのほかのゲームを見られます
 en: New "More games" button on the title: see the other Moonstep Saga games
