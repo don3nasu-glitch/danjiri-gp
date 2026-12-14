@@ -223,20 +223,20 @@
       }
 
       var buildUrl = "tune/Build";
-      // Preview only. Explicit real=0/1/2/3 and existing links take priority.
+      // Preview only. Explicit real=0/1/2/3/4 and existing links take priority.
       (function () {
         var preview = new URL(window.location.href);
         if (/\/tune\/(?:index\.html)?$/.test(preview.pathname) && !preview.searchParams.has("real")) {
-          preview.searchParams.set("real","3");
+          preview.searchParams.set("real","4");
           history.replaceState(history.state,"",preview.href);
         }
       })();
-      var loaderUrl = buildUrl + "/WebGL.loader.js?v=t3bf1d6b2e28";
+      var loaderUrl = buildUrl + "/WebGL.loader.js?v=t804b393c101";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/WebGL.data.unityweb?v=t3bf1d6b2e28",
-        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=t3bf1d6b2e28",
-        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=t3bf1d6b2e28",
+        dataUrl: buildUrl + "/WebGL.data.unityweb?v=t804b393c101",
+        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=t804b393c101",
+        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=t804b393c101",
         streamingAssetsUrl: new URL("StreamingAssets", document.baseURI).href,
         cacheControl: function (url) { return "no-store"; },
 
