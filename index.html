@@ -45,7 +45,7 @@
       #rot-ctl button { font: bold 12px/1 sans-serif; margin: 0 3px; padding: 6px 10px; border-radius: 14px; border: 1px solid #f2c94c; background: rgba(10,16,40,.8); color: #fff; }
       #inapp b { color: #f2c94c; } #inapp button { font: bold 16px sans-serif; margin: 8px 4px; padding: 10px 16px; border-radius: 20px; border: 1px solid #f2c94c; background: #1b2a5a; color: #fff; }
     </style>
-  </head>
+  <link rel="alternate" type="application/json" title="© OpenStreetMap contributors — modified ODbL data" href="map20.json"></head>
   <body>
     <div id="unity-container" class="unity-desktop">
       <div id="unity-fullscreen-container">
@@ -74,6 +74,7 @@
       <div id="fs-help"><div><b>iPhone で全画面にするには</b><br>1. 下（または上）の <b>共有ボタン</b> を押す<br>2. <b>「ホーム画面に追加」</b> を押す<br>3. ホーム画面にできた「だんじりGP」から開く<br><br>バーがなくなり、画面いっぱいで遊べます。<br>記録はそのまま引き継がれます（念のため「蔵の札」も控えておくと安心）。<br><br><small>タップで閉じる</small></div></div>
       <div id="home-tip">iPhoneの方へ：<b>共有ボタン →「ホーム画面に追加」</b>から開くと、全画面で遊べます（左下のボタンも押しやすくなります）<br><small>タップで閉じる</small></div>
       <div id="unity-footer">
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="map20.json" download>加工地図データ (ODbL)</a>
         <div id="unity-logo-title-footer"></div>
         <div id="unity-fullscreen-button"></div>
         <div id="unity-build-title">だんじりGP</div>
@@ -218,15 +219,17 @@
       (function () {
         try {
           var u = new URL(window.location.href);
-          if (!u.searchParams.has("real")) { u.searchParams.set("real","4"); history.replaceState(history.state,"",u.href); }
+          if (!u.searchParams.has("real")) u.searchParams.set("real","4");
+          ["curb27","infill25","joinery24","daylight23","finish21","streets19"].forEach(function(key){if (!u.searchParams.has(key)) u.searchParams.set(key,"1");});
+          history.replaceState(history.state,"",u.href);
         } catch (e) {}
       })();
-      var loaderUrl = buildUrl + "/WebGL.loader.js?v=tc48c3e983eb";
+      var loaderUrl = buildUrl + "/WebGL.loader.js?v=t8fe60cbbcee";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/WebGL.data.unityweb?v=tc48c3e983eb",
-        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=tc48c3e983eb",
-        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=tc48c3e983eb",
+        dataUrl: buildUrl + "/WebGL.data.unityweb?v=t8fe60cbbcee",
+        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=t8fe60cbbcee",
+        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=t8fe60cbbcee",
         streamingAssetsUrl: "StreamingAssets",
         cacheControl: function (url) { return "no-store"; },
 

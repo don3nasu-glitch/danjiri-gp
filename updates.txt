@@ -1,3 +1,8 @@
+# 2026-12-16
+ja: 「実在の町」に泉大津・駅の海側と貝塚・海塚周辺を追加しました。
+en: Added Izumiotsu West and Kaizuka / Umizuka to the real-town courses.
+ja: 実況で同じ掛け合いが続くことがある不具合を修正しました。
+en: Fixed an issue that could repeat the same commentary exchange back to back.
 # 2026-12-15
 ja: 建物が壊れた直後に住人が逃げ出さないことがある不具合を直しました。
 en: Fixed residents sometimes failing to run out immediately when a building collapses.
