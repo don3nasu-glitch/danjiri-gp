@@ -226,6 +226,7 @@
       // Preview only. Explicit real=0/1/2/3/4 and existing links take priority.
       (function () {
         var preview = new URL(window.location.href);
+        if(preview.pathname.includes("/tune/") && !preview.searchParams.has("motion29")){preview.searchParams.set("motion29","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("curb27")){preview.searchParams.set("curb27","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("infill25")){preview.searchParams.set("infill25","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("joinery24")){preview.searchParams.set("joinery24","1");history.replaceState(history.state,"",preview.href);}
@@ -240,12 +241,12 @@
           history.replaceState(history.state,"",preview.href);
         }
       })();
-      var loaderUrl = buildUrl + "/WebGL.loader.js?v=t224bdb92d6c";
+      var loaderUrl = buildUrl + "/WebGL.loader.js?v=tb6c286e62f4";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/WebGL.data.unityweb?v=t224bdb92d6c",
-        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=t224bdb92d6c",
-        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=t224bdb92d6c",
+        dataUrl: buildUrl + "/WebGL.data.unityweb?v=tb6c286e62f4",
+        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=tb6c286e62f4",
+        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=tb6c286e62f4",
         streamingAssetsUrl: new URL("StreamingAssets", document.baseURI).href,
         cacheControl: function (url) { return "no-store"; },
 
