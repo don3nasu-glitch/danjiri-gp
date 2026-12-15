@@ -54,7 +54,7 @@
       #rot-ctl button { font: bold 12px/1 sans-serif; margin: 0 3px; padding: 6px 10px; border-radius: 14px; border: 1px solid #f2c94c; background: rgba(10,16,40,.8); color: #fff; }
       #inapp b { color: #f2c94c; } #inapp button { font: bold 16px sans-serif; margin: 8px 4px; padding: 10px 16px; border-radius: 20px; border: 1px solid #f2c94c; background: #1b2a5a; color: #fff; }
     </style>
-  </head>
+  <link rel="alternate" type="application/json" title="© OpenStreetMap contributors — modified ODbL data" href="map20.json"></head>
   <body>
     <div id="unity-container" class="unity-desktop">
       <div id="unity-fullscreen-container">
@@ -83,7 +83,7 @@
       <div id="fs-help"><div><b>iPhone で全画面にするには</b><br>1. 下（または上）の <b>共有ボタン</b> を押す<br>2. <b>「ホーム画面に追加」</b> を押す<br>3. ホーム画面にできた「だんじりGP」から開く<br><br>バーがなくなり、画面いっぱいで遊べます。<br>記録はそのまま引き継がれます（念のため「蔵の札」も控えておくと安心）。<br><br><small>タップで閉じる</small></div></div>
       <div id="home-tip">iPhoneの方へ：<b>共有ボタン →「ホーム画面に追加」</b>から開くと、全画面で遊べます（左下のボタンも押しやすくなります）<br><small>タップで閉じる</small></div>
       <div id="unity-footer">
-        <div id="unity-logo-title-footer"></div>
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="map20.json" download>加工地図データ (ODbL)</a>
         <div id="unity-fullscreen-button"></div>
         <div id="unity-build-title">だんじりGP</div>
       </div>
@@ -235,12 +235,12 @@
           history.replaceState(history.state,"",preview.href);
         }
       })();
-      var loaderUrl = buildUrl + "/WebGL.loader.js?v=t9c942a051a1";
+      var loaderUrl = buildUrl + "/WebGL.loader.js?v=ta83d78d34b1";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/WebGL.data.unityweb?v=t9c942a051a1",
-        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=t9c942a051a1",
-        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=t9c942a051a1",
+        dataUrl: buildUrl + "/WebGL.data.unityweb?v=ta83d78d34b1",
+        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=ta83d78d34b1",
+        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=ta83d78d34b1",
         streamingAssetsUrl: new URL("StreamingAssets", document.baseURI).href,
         cacheControl: function (url) { return "no-store"; },
 
