@@ -226,17 +226,21 @@
       // Preview only. Explicit real=0/1/2/3/4 and existing links take priority.
       (function () {
         var preview = new URL(window.location.href);
+        if (preview.pathname.includes("/tune/") && !preview.searchParams.has("streets19")) {
+          preview.searchParams.set("streets19","1");
+          history.replaceState(history.state,"",preview.href);
+        }
         if (/\/tune\/(?:index\.html)?$/.test(preview.pathname) && !preview.searchParams.has("real")) {
           preview.searchParams.set("real","4");
           history.replaceState(history.state,"",preview.href);
         }
       })();
-      var loaderUrl = buildUrl + "/WebGL.loader.js?v=tc48c3e983eb";
+      var loaderUrl = buildUrl + "/WebGL.loader.js?v=t9c942a051a1";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/WebGL.data.unityweb?v=tc48c3e983eb",
-        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=tc48c3e983eb",
-        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=tc48c3e983eb",
+        dataUrl: buildUrl + "/WebGL.data.unityweb?v=t9c942a051a1",
+        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=t9c942a051a1",
+        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=t9c942a051a1",
         streamingAssetsUrl: new URL("StreamingAssets", document.baseURI).href,
         cacheControl: function (url) { return "no-store"; },
 
