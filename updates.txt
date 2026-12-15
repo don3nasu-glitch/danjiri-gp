@@ -1,4 +1,6 @@
 # 2026-12-15
+ja: 建物が壊れた直後に住人が逃げ出さないことがある不具合を直しました。
+en: Fixed residents sometimes failing to run out immediately when a building collapses.
 ja: 「すすむ」を押しながら左右キーを操作したときの反応を改善しました。
 en: Improved steering response while holding GO.
 ja: スマホで修繕費が画面の下で切れる不具合を直しました。
