@@ -1,4 +1,6 @@
 # 2026-12-16
+ja: 泉大津と貝塚の自由曳行は専用リンクから遊べます。周回と順位はなく、一時停止から終了できます。
+en: Explore Izumiotsu and Kaizuka via the free-roam links. There are no laps or rankings. Exit from the pause menu.
 ja: 「実在の町」に泉大津・駅の海側と貝塚・海塚周辺を追加しました。
 en: Added Izumiotsu West and Kaizuka / Umizuka to the real-town courses.
 ja: 実況で同じ掛け合いが続くことがある不具合を修正しました。

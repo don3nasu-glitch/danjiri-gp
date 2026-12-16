@@ -74,7 +74,7 @@
       <div id="fs-help"><div><b>iPhone で全画面にするには</b><br>1. 下（または上）の <b>共有ボタン</b> を押す<br>2. <b>「ホーム画面に追加」</b> を押す<br>3. ホーム画面にできた「だんじりGP」から開く<br><br>バーがなくなり、画面いっぱいで遊べます。<br>記録はそのまま引き継がれます（念のため「蔵の札」も控えておくと安心）。<br><br><small>タップで閉じる</small></div></div>
       <div id="home-tip">iPhoneの方へ：<b>共有ボタン →「ホーム画面に追加」</b>から開くと、全画面で遊べます（左下のボタンも押しやすくなります）<br><small>タップで閉じる</small></div>
       <div id="unity-footer">
-        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="map20.json" download>加工地図データ (ODbL)</a>
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="map20.json" download>加工地図データ (ODbL)</a> · <a href="map34.json" download>自由曳行地図 (ODbL)</a>
         <div id="unity-logo-title-footer"></div>
         <div id="unity-fullscreen-button"></div>
         <div id="unity-build-title">だんじりGP</div>
@@ -220,16 +220,17 @@
         try {
           var u = new URL(window.location.href);
           if (!u.searchParams.has("real")) u.searchParams.set("real","4");
-          ["curb27","infill25","joinery24","daylight23","finish21","streets19"].forEach(function(key){if (!u.searchParams.has(key)) u.searchParams.set(key,"1");});
+          if (!u.searchParams.has("bossMusic31")) u.searchParams.set("bossMusic31","fallback");
+          ["pave32","rail31","rhythm31","lane31","dense30","aya30","motion29","curb27","infill25","joinery24","daylight23","finish21","streets19"].forEach(function(key){if (!u.searchParams.has(key)) u.searchParams.set(key,"1");});
           history.replaceState(history.state,"",u.href);
         } catch (e) {}
       })();
-      var loaderUrl = buildUrl + "/WebGL.loader.js?v=t8fe60cbbcee";
+      var loaderUrl = buildUrl + "/WebGL.loader.js?v=t8c65656d80d";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/WebGL.data.unityweb?v=t8fe60cbbcee",
-        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=t8fe60cbbcee",
-        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=t8fe60cbbcee",
+        dataUrl: buildUrl + "/WebGL.data.unityweb?v=t8c65656d80d",
+        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=t8c65656d80d",
+        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=t8c65656d80d",
         streamingAssetsUrl: "StreamingAssets",
         cacheControl: function (url) { return "no-store"; },
 
