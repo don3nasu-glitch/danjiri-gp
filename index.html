@@ -221,16 +221,16 @@
           var u = new URL(window.location.href);
           if (!u.searchParams.has("real")) u.searchParams.set("real","4");
           if (!u.searchParams.has("bossMusic31")) u.searchParams.set("bossMusic31","fallback");
-          ["pave32","rail31","rhythm31","lane31","dense30","aya30","motion29","curb27","infill25","joinery24","daylight23","finish21","streets19"].forEach(function(key){if (!u.searchParams.has(key)) u.searchParams.set(key,"1");});
+          ["evac35","pave32","rail31","rhythm31","lane31","dense30","aya30","motion29","curb27","infill25","joinery24","daylight23","finish21","streets19"].forEach(function(key){if (!u.searchParams.has(key)) u.searchParams.set(key,"1");});
           history.replaceState(history.state,"",u.href);
         } catch (e) {}
       })();
-      var loaderUrl = buildUrl + "/WebGL.loader.js?v=t8c65656d80d";
+      var loaderUrl = buildUrl + "/WebGL.loader.js?v=tbf99ed41242";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/WebGL.data.unityweb?v=t8c65656d80d",
-        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=t8c65656d80d",
-        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=t8c65656d80d",
+        dataUrl: buildUrl + "/WebGL.data.unityweb?v=tbf99ed41242",
+        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=tbf99ed41242",
+        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=tbf99ed41242",
         streamingAssetsUrl: "StreamingAssets",
         cacheControl: function (url) { return "no-store"; },
 
