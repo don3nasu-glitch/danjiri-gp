@@ -1,3 +1,6 @@
+# 2026-12-18
+ja: 港で見物客が海の上に立ってしまう問題を修正しました。
+en: Fixed spectators appearing on the water at the harbor.
 # 2026-12-17
 ja: ボス登場時に建物で顔が見えにくくなる問題を改善しました。
 en: Improved the camera angle when buildings obscure a boss during its entrance.
