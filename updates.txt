@@ -1,3 +1,6 @@
+# 2026-12-17
+ja: 通行車が民家やビルにぶつかることがある問題を改善しました。
+en: Reduced cases of traffic clipping into houses and other buildings.
 # 2026-12-16
 ja: 学校などで避難する人が見えにくい問題と、iPhoneアプリで指を離すと消音設定が変わる問題を修正しました。
 en: Improved evacuation visibility at schools and fixed a touch release overriding the iPhone audio setting.
