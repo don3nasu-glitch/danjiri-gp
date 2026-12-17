@@ -1,4 +1,6 @@
 # 2026-12-17
+ja: ボス登場時に建物で顔が見えにくくなる問題を改善しました。
+en: Improved the camera angle when buildings obscure a boss during its entrance.
 ja: 通行車が民家やビルにぶつかることがある問題を改善しました。
 en: Reduced cases of traffic clipping into houses and other buildings.
 # 2026-12-16
