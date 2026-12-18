@@ -1,0 +1,129 @@
+{
+  "license": "© OpenStreetMap contributors https://www.openstreetmap.org/copyright ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/",
+  "date": "2026-05-31T22:37:44Z",
+  "units": "game meters; width and stripe pattern estimated from game pavement",
+  "towns": {
+    "izumiotsu": {
+      "crossings": [
+        {
+          "node": 9749879896,
+          "center": [
+            239.99,
+            149.8
+          ],
+          "direction": [
+            -0.09,
+            -1.0
+          ],
+          "crossing": "marked",
+          "stripes": 5
+        },
+        {
+          "node": 9749879900,
+          "center": [
+            207.18,
+            213.86
+          ],
+          "direction": [
+            0.69,
+            -0.72
+          ],
+          "crossing": "traffic_signals",
+          "stripes": 8
+        },
+        {
+          "node": 9749879901,
+          "center": [
+            191.9,
+            214.61
+          ],
+          "direction": [
+            0.78,
+            0.63
+          ],
+          "crossing": "traffic_signals",
+          "stripes": 9
+        },
+        {
+          "node": 9857070598,
+          "center": [
+            208.08,
+            227.91
+          ],
+          "direction": [
+            0.77,
+            0.64
+          ],
+          "crossing": "marked",
+          "stripes": 9
+        },
+        {
+          "node": 9857070605,
+          "center": [
+            194.09,
+            226.59
+          ],
+          "direction": [
+            -0.74,
+            0.68
+          ],
+          "crossing": "marked",
+          "stripes": 5
+        }
+      ],
+      "junctions": [
+        {
+          "node": 1253988831,
+          "center": [
+            40.26,
+            90.3
+          ],
+          "name": "田中町"
+        },
+        {
+          "node": 1790023733,
+          "center": [
+            -179.11,
+            -90.23
+          ],
+          "name": "戒町"
+        },
+        {
+          "node": 1790024921,
+          "center": [
+            200.06,
+            221.16
+          ],
+          "name": "泉大津駅下り"
+        }
+      ]
+    },
+    "kaizuka": {
+      "crossings": [
+        {
+          "node": 10884737669,
+          "center": [
+            -234.89,
+            -183.84
+          ],
+          "direction": [
+            0.7,
+            0.71
+          ],
+          "crossing": "marked",
+          "stripes": 8
+        }
+      ],
+      "junctions": [
+        {
+          "node": 1248452817,
+          "center": [
+            47.67,
+            108.07
+          ],
+          "name": "海塚"
+        }
+      ]
+    }
+  }
+}
