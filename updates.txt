@@ -1,4 +1,8 @@
 # 2026-12-18
+ja: 出発直後にコースへ戻る確認が出る不具合を修正しました。
+en: Fixed a prompt to return to the course appearing just after the start.
+ja: 蔵の札で引き継ぐ際、今の記録の控えを作れなければ上書きせずに中止します。
+en: Importing a vault code now stops if a required backup of your current progress cannot be saved.
 ja: 港で見物客が海の上に立ってしまう問題を修正しました。
 en: Fixed spectators appearing on the water at the harbor.
 # 2026-12-17
