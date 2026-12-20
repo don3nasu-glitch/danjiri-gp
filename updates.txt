@@ -1,4 +1,8 @@
 # 2026-12-20
+ja: 凸凹の地面で、だんじりや相手が進めなくなることがある不具合を修正しました。
+en: Fixed floats and monsters getting stuck on bumpy ground.
+ja: レース中にタイトル画面の絵を手放して、メモリを軽くしました（iPhoneで落ちにくくなります）。
+en: The title artwork is now released during play to save memory (fewer crashes on iPhone).
 ja: 頼んまっさでクチダケモノが出てくる時に、メモリを使いすぎてアプリが落ちることがある不具合を軽くしました。
 en: Reduced memory use when Kuchidake-mono appears in a hunt, which could make the app close.
 ja: アイテムのルーレットが止まらず、アイテムが手に入らなくなることがある不具合を修正しました。
