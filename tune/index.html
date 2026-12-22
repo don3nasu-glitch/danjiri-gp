@@ -237,6 +237,7 @@
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("riaru")){preview.searchParams.set("riaru","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("yoru")){preview.searchParams.set("yoru","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("kime2")){preview.searchParams.set("kime2","1");history.replaceState(history.state,"",preview.href);}
+        if(preview.pathname.includes("/tune/") && !preview.searchParams.has("jitsu3")){preview.searchParams.set("jitsu3","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("roji")){preview.searchParams.set("roji","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("bobhouse")){preview.searchParams.set("bobhouse","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("boblot")){preview.searchParams.set("boblot","1");history.replaceState(history.state,"",preview.href);}
@@ -267,12 +268,12 @@
           history.replaceState(history.state,"",preview.href);
         }
       })();
-      var loaderUrl = buildUrl + "/WebGL.loader.js?v=tbe9bb284342";
+      var loaderUrl = buildUrl + "/WebGL.loader.js?v=t17e99799d05";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/WebGL.data.unityweb?v=tbe9bb284342",
-        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=tbe9bb284342",
-        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=tbe9bb284342",
+        dataUrl: buildUrl + "/WebGL.data.unityweb?v=t17e99799d05",
+        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=t17e99799d05",
+        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=t17e99799d05",
         streamingAssetsUrl: new URL("StreamingAssets", document.baseURI).href,
         cacheControl: function (url) { return "no-store"; },
 
