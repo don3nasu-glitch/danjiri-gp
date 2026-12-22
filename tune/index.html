@@ -235,6 +235,7 @@
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("kaki")){preview.searchParams.set("kaki","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("jitsu")){preview.searchParams.set("jitsu","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("riaru")){preview.searchParams.set("riaru","1");history.replaceState(history.state,"",preview.href);}
+        if(preview.pathname.includes("/tune/") && !preview.searchParams.has("yoru")){preview.searchParams.set("yoru","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("bobhouse")){preview.searchParams.set("bobhouse","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("boblot")){preview.searchParams.set("boblot","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("tanuki33")){preview.searchParams.set("tanuki33","1");history.replaceState(history.state,"",preview.href);}
@@ -264,12 +265,12 @@
           history.replaceState(history.state,"",preview.href);
         }
       })();
-      var loaderUrl = buildUrl + "/WebGL.loader.js?v=t71065a48f25";
+      var loaderUrl = buildUrl + "/WebGL.loader.js?v=t09f98231530";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/WebGL.data.unityweb?v=t71065a48f25",
-        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=t71065a48f25",
-        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=t71065a48f25",
+        dataUrl: buildUrl + "/WebGL.data.unityweb?v=t09f98231530",
+        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=t09f98231530",
+        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=t09f98231530",
         streamingAssetsUrl: new URL("StreamingAssets", document.baseURI).href,
         cacheControl: function (url) { return "no-store"; },
 
