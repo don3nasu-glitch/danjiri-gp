@@ -1,3 +1,12 @@
+# 2026-12-24
+ja: 岸和田市の新しいコースが3つ増えました（春木の浜と旧街道・久米田の大きな池・上松の高架と丘の町）。どれも本物の街を走る一本勝負です。
+en: Three new real courses in Kishiwada City: Haruki Bayside, Kumeda Pond and Uematsu Viaduct.
+ja: コース選びで、どこの市・町のコースか分かるようになりました。
+en: Real courses now show which city or town they are in.
+ja: 貝塚のコースは、本物の街に作り直すため、しばらくお休みします。
+en: The Kaizuka course is taking a break while it is rebuilt.
+ja: 続けて走ると前の街がメモリに残る不具合を修正しました（iPhoneで落ちにくくなります）。
+en: Fixed the previous town staying in memory between races (fewer crashes on iPhone).
 # 2026-12-23
 ja: 岸和田・忠岡・泉大津のコースが、本物の街を駅前などからゴールまで走る一本勝負になりました。先にゴールした順で順位が決まります。
 en: Kishiwada, Tadaoka and Izumiotsu are now point-to-point races through the real towns. First to the goal wins.
