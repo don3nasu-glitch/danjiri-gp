@@ -28,7 +28,7 @@
     <meta name="apple-mobile-web-app-title" content="だんじりGP">
     <style>
       /* 10/31 裁定（編集長「ずっとロード画面のときがある」）：読み込みの進み（％）と、止まったときの案内（日本語・英語） */
-      #dj-load-text { position: absolute; left: 50%; top: calc(50% + 74px); transform: translateX(-50%); width: min(90vw, 520px); text-align: center;
+      #dj-load-text { position: absolute; left: 50%; top: min(calc(50% + 112px), calc(100% - 66px)); transform: translateX(-50%); width: min(90vw, 520px); text-align: center;
         color: #fff; font: bold 15px/1.6 sans-serif; text-shadow: 0 1px 3px #000; pointer-events: none; }
       #dj-load-text small { font-weight: normal; opacity: .8; }
       #dj-stall { position: fixed; inset: 0; z-index: 90; display: none; background: rgba(5,9,30,.94); color: #fff; font: 15px/1.7 sans-serif; }
@@ -292,12 +292,12 @@
           history.replaceState(history.state,"",preview.href);
         }
       })();
-      var loaderUrl = buildUrl + "/WebGL.loader.js?v=t0c140d5713d";
+      var loaderUrl = buildUrl + "/WebGL.loader.js?v=tb34e43f6678";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/WebGL.data.unityweb?v=t0c140d5713d",
-        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=t0c140d5713d",
-        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=t0c140d5713d",
+        dataUrl: buildUrl + "/WebGL.data.unityweb?v=tb34e43f6678",
+        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=tb34e43f6678",
+        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=tb34e43f6678",
         streamingAssetsUrl: new URL("StreamingAssets", document.baseURI).href,
         cacheControl: function (url) { return "no-store"; },
 
