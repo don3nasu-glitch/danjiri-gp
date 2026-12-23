@@ -242,6 +242,8 @@
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("gareki")){preview.searchParams.set("gareki","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("ippon")){preview.searchParams.set("ippon","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("nama")){preview.searchParams.set("nama","1");history.replaceState(history.state,"",preview.href);}
+        if(preview.pathname.includes("/tune/") && !preview.searchParams.has("matome")){preview.searchParams.set("matome","1");history.replaceState(history.state,"",preview.href);}
+        if(preview.pathname.includes("/tune/") && !preview.searchParams.has("park293")){preview.searchParams.set("park293","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("kanban")){preview.searchParams.set("kanban","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("clap277")){preview.searchParams.set("clap277","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("wave278")){preview.searchParams.set("wave278","1");history.replaceState(history.state,"",preview.href);}
@@ -284,12 +286,12 @@
           history.replaceState(history.state,"",preview.href);
         }
       })();
-      var loaderUrl = buildUrl + "/WebGL.loader.js?v=t9cfaa206924";
+      var loaderUrl = buildUrl + "/WebGL.loader.js?v=t2757670d8f4";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/WebGL.data.unityweb?v=t9cfaa206924",
-        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=t9cfaa206924",
-        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=t9cfaa206924",
+        dataUrl: buildUrl + "/WebGL.data.unityweb?v=t2757670d8f4",
+        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=t2757670d8f4",
+        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=t2757670d8f4",
         streamingAssetsUrl: new URL("StreamingAssets", document.baseURI).href,
         cacheControl: function (url) { return "no-store"; },
 
