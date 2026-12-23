@@ -242,6 +242,7 @@
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("gareki")){preview.searchParams.set("gareki","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("ippon")){preview.searchParams.set("ippon","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("nama")){preview.searchParams.set("nama","1");history.replaceState(history.state,"",preview.href);}
+        if(preview.pathname.includes("/tune/") && !preview.searchParams.has("umeta")){preview.searchParams.set("umeta","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("densen")){preview.searchParams.set("densen","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("hikari1")){preview.searchParams.set("hikari1","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("matome")){preview.searchParams.set("matome","1");history.replaceState(history.state,"",preview.href);}
@@ -288,12 +289,12 @@
           history.replaceState(history.state,"",preview.href);
         }
       })();
-      var loaderUrl = buildUrl + "/WebGL.loader.js?v=tbdb2cc1b18f";
+      var loaderUrl = buildUrl + "/WebGL.loader.js?v=t1c9aa04effe";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/WebGL.data.unityweb?v=tbdb2cc1b18f",
-        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=tbdb2cc1b18f",
-        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=tbdb2cc1b18f",
+        dataUrl: buildUrl + "/WebGL.data.unityweb?v=t1c9aa04effe",
+        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=t1c9aa04effe",
+        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=t1c9aa04effe",
         streamingAssetsUrl: new URL("StreamingAssets", document.baseURI).href,
         cacheControl: function (url) { return "no-store"; },
 
