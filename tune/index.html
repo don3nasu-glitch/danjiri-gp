@@ -242,6 +242,10 @@
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("gareki")){preview.searchParams.set("gareki","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("ippon")){preview.searchParams.set("ippon","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("nama")){preview.searchParams.set("nama","1");history.replaceState(history.state,"",preview.href);}
+        if(preview.pathname.includes("/tune/") && !preview.searchParams.has("clap277")){preview.searchParams.set("clap277","1");history.replaceState(history.state,"",preview.href);}
+        if(preview.pathname.includes("/tune/") && !preview.searchParams.has("wave278")){preview.searchParams.set("wave278","1");history.replaceState(history.state,"",preview.href);}
+        if(preview.pathname.includes("/tune/") && !preview.searchParams.has("step279")){preview.searchParams.set("step279","1");history.replaceState(history.state,"",preview.href);}
+        if(preview.pathname.includes("/tune/") && !preview.searchParams.has("still280")){preview.searchParams.set("still280","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("yoru2")){preview.searchParams.set("yoru2","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("jimen")){preview.searchParams.set("jimen","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("michi")){preview.searchParams.set("michi","1");history.replaceState(history.state,"",preview.href);}
@@ -279,12 +283,12 @@
           history.replaceState(history.state,"",preview.href);
         }
       })();
-      var loaderUrl = buildUrl + "/WebGL.loader.js?v=t8fc3d384d53";
+      var loaderUrl = buildUrl + "/WebGL.loader.js?v=t63e9c565f97";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/WebGL.data.unityweb?v=t8fc3d384d53",
-        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=t8fc3d384d53",
-        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=t8fc3d384d53",
+        dataUrl: buildUrl + "/WebGL.data.unityweb?v=t63e9c565f97",
+        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=t63e9c565f97",
+        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=t63e9c565f97",
         streamingAssetsUrl: new URL("StreamingAssets", document.baseURI).href,
         cacheControl: function (url) { return "no-store"; },
 
