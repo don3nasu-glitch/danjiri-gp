@@ -227,6 +227,7 @@
         var preview = new URL(window.location.href);
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("jiyuu")){preview.searchParams.set("jiyuu","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("kuruma")){preview.searchParams.set("kuruma","1");history.replaceState(history.state,"",preview.href);}
+        if(preview.pathname.includes("/tune/") && !preview.searchParams.has("kousoku")){preview.searchParams.set("kousoku","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("chizu")){preview.searchParams.set("chizu","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("chomei")){preview.searchParams.set("chomei","1");history.replaceState(history.state,"",preview.href);}
         if(preview.pathname.includes("/tune/") && !preview.searchParams.has("tsunagi")){preview.searchParams.set("tsunagi","1");history.replaceState(history.state,"",preview.href);}
@@ -303,12 +304,12 @@
           history.replaceState(history.state,"",preview.href);
         }
       })();
-      var loaderUrl = buildUrl + "/WebGL.loader.js?v=tde6166ba88a";
+      var loaderUrl = buildUrl + "/WebGL.loader.js?v=tb6272ecc0c4";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/WebGL.data.unityweb?v=tde6166ba88a",
-        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=tde6166ba88a",
-        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=tde6166ba88a",
+        dataUrl: buildUrl + "/WebGL.data.unityweb?v=tb6272ecc0c4",
+        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=tb6272ecc0c4",
+        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=tb6272ecc0c4",
         streamingAssetsUrl: new URL("StreamingAssets", document.baseURI).href,
         cacheControl: function (url) { return "no-store"; },
 
